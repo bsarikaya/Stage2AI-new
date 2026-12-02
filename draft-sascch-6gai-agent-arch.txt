@@ -5,9 +5,9 @@
 Network Working Group                                        B. Sarikaya
 Internet-Draft                                              Unaffiliated
 Intended status: Informational                                 R. Schott
-Expires: 31 May 2027                                    Deutsche Telekom
+Expires: 5 June 2027                                    Deutsche Telekom
                                                               V. Chintha
-                                                        27 November 2026
+                                                         2 December 2026
 
 
                   AI Architecture in 6G Mobile Network
@@ -44,7 +44,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 31 May 2027.
+   This Internet-Draft will expire on 5 June 2027.
 
 Copyright Notice
 
@@ -127,9 +127,9 @@ Table of Contents
 
 4.1.  Status in 3GPP and Approach
 
-   In [TR23.801-01], which is the latest published version, the only
-   interim agreement on operator control under the key issue "AI for 6G
-   architecture" is clause 7.1.18.1.  It states that the 6G core network
+   In [TR23.801-01], which is the latest published version, the interim
+   agreement on operator control under the key issue "AI for 6G
+   architecture" is clause 7.1.18.6.  It states that the 6G core network
    supports authorising or controlling the sending of intent requests
    per requested service or per User Equipment (UE) or Application
    Function (AF), and supports activating and deactivating AI
@@ -144,25 +144,27 @@ Table of Contents
    text in clauses 7.1.19.1 and 7.1.19.2), is cited where it is relevant
    and is marked as belonging to that key issue.
 
-   SA WG2 meeting #178 (November 2026) approved further interim
-   conclusions for the key issue "AI for 6G architecture".  They are not
-   yet in a published version of the TR and are cited here by document
-   number.  The general principles [S2-2613128] state that AI
-   capabilities and technologies are optional and subject to operator
-   policies and configuration, that the 6G core network can receive 3GPP
-   intents only from UEs and AFs, and that intent fulfilment should
-   comply with network policies, subscription constraints, and the
-   available network capabilities and resources.  The clause that
-   contains the last of these is marked as depending on an agreement on
-   the intent structure, and the proposed conclusions on the intent
-   structure were postponed.  The principles for closed-loop operation
-   [S2-2613092] make it optional and assign closed-loop governance to
-   the entity that is responsible for intent handling; which entity that
-   is depends on the architecture option and is for further study.  The
-   proposed conclusions on operator control [S2-2613041], which build on
-   the operator control proposal (clause 6.18.22 of [TR23.801-01]), were
-   postponed.  Their text includes that the core network can verify
-   whether a fulfilment decision adheres to the policies and constraints
+   This version of the TR includes the interim conclusions for the key
+   issue "AI for 6G architecture" that SA WG2 approved at its meeting
+   #178 (November 2026).  The general principles (clause 7.1.18.0) state
+   that AI capabilities and technologies are optional and subject to
+   operator policies and configuration, and that the 6G core network can
+   receive 3GPP intents only from UEs and AFs.  Clause 7.1.18.1.2 adds
+   that intent fulfilment should comply with network policies,
+   subscription constraints, and the available network capabilities and
+   resources.  An Editor's note in clause 7.1.18.0 says that the
+   principles in the following clause depend on an agreement on the
+   intent structure, and the proposed conclusions on the intent
+   structure were postponed at that meeting.  The principles for closed-
+   loop operation (clause 7.1.18.2) make it optional and assign closed-
+   loop governance to the entity that is responsible for intent
+   handling; which entity that is depends on the architecture option and
+   is for further study.  Further proposed conclusions on operator
+   control [S2-2613041], which build on the operator control proposal
+   (clause 6.18.22 of [TR23.801-01]), were postponed at the same
+   meeting.  They are not in the TR and are cited here by document
+   number.  Their text includes that the core network can verify whether
+   a fulfilment decision adheres to the policies and constraints
    configured by the operator, and that the core network may support
    several autonomy levels.  The proposed conclusions on tool invocation
    and on performance monitoring were postponed as well.
@@ -236,23 +238,23 @@ Table of Contents
    boundary nor the autonomy levels are agreed, and the proposal itself
    notes that configuration through OAM cannot guarantee control in real
    time.  The agreed UE AI agent identifier (6G Network for AI, clause
-   7.1.19.1) applies to operator-controlled agents on UEs.  An update
-   approved at SA WG2 meeting #178 [S2-2612866] relates the identifier
-   to the UE subscription, has the home network allocate it, supports
-   one agent per UE in this release, and authorises the agent on the
-   basis of the subscription data and the identifier.  The identifier is
-   configured in the UE by means outside the scope of 3GPP, and SA WG2
-   has asked SA WG3 for feedback on the assumption that the operator
-   trusts these means [S2-2613121].  No agreed text defines an
-   identifier or a credential for an agent in the network.  Some
-   proposals have agents register with an agent identifier (for example
-   clause 6.18.17.0), but they do not say how it is authenticated or
-   tied to authority.  [TR33.801-01] has no key issue dedicated to the
-   "AI for 6G architecture" key issue of [TR23.801-01].  Its key issue
-   on agentic exposure (clause 5.6.3.3) covers the exposure aspects of
-   AI for 6G architecture and of 6G Network for AI, and in its clause on
-   UE AI agent security (clause 5.8.1) the aspects related to AI for 6G
-   architecture are marked for further study.
+   7.1.19.1) applies to operator-controlled agents on UEs.  The
+   identifier is related to the UE subscription and is allocated by the
+   home network, only one agent per UE is supported in this release, and
+   the agent is authorised on the basis of the subscription data and the
+   identifier.  The identifier is configured in the UE by means outside
+   the scope of 3GPP, and SA WG2 has asked SA WG3 for feedback on the
+   assumption that the operator trusts these means [S2-2613121].  No
+   agreed text defines an identifier or a credential for an agent in the
+   network.  Some proposals have agents register with an agent
+   identifier (for example clause 6.18.17.0), but they do not say how it
+   is authenticated or tied to authority.  [TR33.801-01] has no key
+   issue dedicated to the "AI for 6G architecture" key issue of
+   [TR23.801-01].  Its key issue on agentic exposure (clause 5.6.3.3)
+   covers the exposure aspects of AI for 6G architecture and of 6G
+   Network for AI, and in its clause on UE AI agent security (clause
+   5.8.1) the aspects related to AI for 6G architecture are marked for
+   further study.
 
    The agreed controls decide who may send an intent and whether an NF
    may use AI.  They do not state what a particular agent may change
@@ -328,18 +330,17 @@ Table of Contents
    executing function may invoke the digital twin for validation before
    the live invocation (clause 6.18.6.2.5); the text does not say what
    is validated or how the result is used.  None of this is agreed.  The
-   general principles approved at SA WG2 meeting #178 say that intent
-   fulfilment should comply with network policies and subscription
-   constraints [S2-2613128], but not which entity checks this or when.
-   The proposed text on verifying a fulfilment decision against operator
-   policy was postponed (Section 4.1).  In the ISF option, the gateway
-   function is listed both with translating invocation requests into
-   service requests and with authorising, auditing and verifying intent
-   actions; whether it is deployed separately is for further study
-   (clause 6.18.1.1.1.2).  The intermediary of clause 6.18.1 may
-   likewise be co-located with the NW-Agent function.  If the gateway
-   function or the intermediary is also part of the agent, it cannot
-   satisfy VER-1 by itself.
+   agreed principles say that intent fulfilment should comply with
+   network policies and subscription constraints (clause 7.1.18.1.2),
+   but not which entity checks this or when.  The proposed text on
+   verifying a fulfilment decision against operator policy was postponed
+   (Section 4.1).  In the ISF option, the gateway function is listed
+   both with translating invocation requests into service requests and
+   with authorising, auditing and verifying intent actions; whether it
+   is deployed separately is for further study (clause 6.18.1.1.1.2).
+   The intermediary of clause 6.18.1 may likewise be co-located with the
+   NW-Agent function.  If the gateway function or the intermediary is
+   also part of the agent, it cannot satisfy VER-1 by itself.
 
    Two precedents exist on the management side.  In coordination of
    self-organising network (SON) functions (clause 4.7.4.2 of
@@ -428,17 +429,18 @@ Table of Contents
    exploration policy is breached (clause 6.18.15.2.1.2).  Under the key
    issue "AI for 6G architecture", the agreed text in [TR23.801-01]
    provides only activation and deactivation of AI capabilities per NF
-   (clause 7.1.18.1).  There is no agreed text on stopping an agent or
-   on undoing its changes.  Where closed-loop operation is used, the
-   principles approved at SA WG2 meeting #178 [S2-2613092] have an
+   (clause 7.1.18.6).  Under this key issue there is no agreed text on
+   stopping an agent or on undoing its changes.  Where closed-loop
+   operation is used, the agreed principles (clause 7.1.18.2) have an
    entity that supports intent fulfilment determine the status of
    fulfilment from performance monitoring and adjust its fulfilment plan
    when needed.  The text does not say whether adjusting the plan
    includes undoing steps that were already applied, or whether it can
    be done without the entity that acted.  Under the key issue "6G
-   Network for AI", the network and the consumer can terminate an AI
-   training or inference service (clause 7.1.19.2), which is termination
-   of a service and not the reversal of actions on NFs.
+   Network for AI", the core network can de-register a UE AI agent
+   (clause 7.1.19.1), and the network and the consumer can terminate an
+   AI training or inference service (clauses 7.1.19.2.2 and 7.1.19.2.3).
+   Neither is the reversal of actions on NFs.
 
    Switching AI off for future requests is different from undoing what
    an agent has already done.  A plan that fulfils one intent can change
@@ -585,70 +587,70 @@ Table of Contents
    not ask 3GPP to adopt any of the requirements.  They are offered as
    input for discussion.
 
-   +==============+===============+=====================+==============+
-   | Topic        | Agreed in     | Proposed, not       | Open         |
-   |              | 3GPP          | agreed              |              |
-   +==============+===============+=====================+==============+
-   | Scope of     | Intent        | Static boundary     | Grant per    |
-   | authority    | sending per   | and autonomy        | agent and    |
-   |              | service or    | levels (clause      | task;        |
-   |              | per UE/AF; AI | 6.18.22)            | revocation;  |
-   |              | on or off per |                     | delegation   |
-   |              | NF; AI        |                     |              |
-   |              | optional and  |                     |              |
-   |              | subject to    |                     |              |
-   |              | operator      |                     |              |
-   |              | policy        |                     |              |
-   |              | (meeting      |                     |              |
-   |              | #178)         |                     |              |
-   +--------------+---------------+---------------------+--------------+
-   | Pre-action   | Intent        | Evaluation with     | State on     |
-   | verification | fulfilment    | five dispositions   | which the    |
-   |              | should comply | (clause 6.18.22);   | check        |
-   |              | with network  | intermediary under  | relies;      |
-   |              | policy        | operator control    | independence |
-   |              | (meeting      | (clause 6.18.1);    | from the     |
-   |              | #178);        | digital twin step   | agent        |
-   |              | nothing on a  | (clause 6.18.6);    |              |
-   |              | check         | verification of     |              |
-   |              |               | the fulfilment      |              |
-   |              |               | decision against    |              |
-   |              |               | operator policy     |              |
-   |              |               | (postponed at       |              |
-   |              |               | meeting #178)       |              |
-   +--------------+---------------+---------------------+--------------+
-   | Rollback and | AI on or off  | Switch to default   | Rollback of  |
-   | containment  | per NF;       | procedures and      | a plan that  |
-   |              | adjustment of | stop forwarding     | spans        |
-   |              | the           | (clause 6.18.22);   | several NFs; |
-   |              | fulfilment    | revert of           | revert       |
-   |              | plan in an    | exploratory         | triggers;    |
-   |              | optional      | actions (clause     | sessions     |
-   |              | closed loop   | 6.18.15)            |              |
-   |              | (meeting      |                     |              |
-   |              | #178);        |                     |              |
-   |              | nothing on    |                     |              |
-   |              | rollback or   |                     |              |
-   |              | on stopping   |                     |              |
-   |              | an agent      |                     |              |
-   +--------------+---------------+---------------------+--------------+
-   | Attribution  | Nothing;      | Correlation         | Independent, |
-   |              | control of    | identifier and      | protected    |
-   |              | observability | traceability        | records;     |
-   |              | and           | information         | agent        |
-   |              | traceability  | (clause 6.18.6);    | identity and |
-   |              | is for        | local decision      | grant        |
-   |              | further study | records (clause     | carried in   |
-   |              |               | 6.18.22); audit     | the record   |
-   |              |               | and monitoring      | of a change  |
-   |              |               | functions (clauses  |              |
-   |              |               | 6.18.1 and          |              |
-   |              |               | 6.18.19)            |              |
-   +--------------+---------------+---------------------+--------------+
+   +==============+================+====================+==============+
+   | Topic        | Agreed in 3GPP | Proposed, not      | Open         |
+   |              |                | agreed             |              |
+   +==============+================+====================+==============+
+   | Scope of     | Intent sending | Static boundary    | Grant per    |
+   | authority    | per service or | and autonomy       | agent and    |
+   |              | per UE/AF; AI  | levels (clause     | task;        |
+   |              | on or off per  | 6.18.22)           | revocation;  |
+   |              | NF (clause     |                    | delegation   |
+   |              | 7.1.18.6); AI  |                    |              |
+   |              | optional and   |                    |              |
+   |              | subject to     |                    |              |
+   |              | operator       |                    |              |
+   |              | policy (clause |                    |              |
+   |              | 7.1.18.0)      |                    |              |
+   +--------------+----------------+--------------------+--------------+
+   | Pre-action   | Intent         | Evaluation with    | State on     |
+   | verification | fulfilment     | five dispositions  | which the    |
+   |              | should comply  | (clause 6.18.22);  | check        |
+   |              | with network   | intermediary       | relies;      |
+   |              | policy (clause | under operator     | independence |
+   |              | 7.1.18.1.2);   | control (clause    | from the     |
+   |              | nothing on a   | 6.18.1); digital   | agent        |
+   |              | check          | twin step (clause  |              |
+   |              |                | 6.18.6);           |              |
+   |              |                | verification of    |              |
+   |              |                | the fulfilment     |              |
+   |              |                | decision against   |              |
+   |              |                | operator policy    |              |
+   |              |                | (postponed at      |              |
+   |              |                | meeting #178)      |              |
+   +--------------+----------------+--------------------+--------------+
+   | Rollback and | AI on or off   | Switch to default  | Rollback of  |
+   | containment  | per NF (clause | procedures and     | a plan that  |
+   |              | 7.1.18.6);     | stop forwarding    | spans        |
+   |              | adjustment of  | (clause 6.18.22);  | several NFs; |
+   |              | the fulfilment | revert of          | revert       |
+   |              | plan in an     | exploratory        | triggers;    |
+   |              | optional       | actions (clause    | sessions     |
+   |              | closed loop    | 6.18.15)           |              |
+   |              | (clause        |                    |              |
+   |              | 7.1.18.2);     |                    |              |
+   |              | nothing on     |                    |              |
+   |              | rollback or on |                    |              |
+   |              | stopping an    |                    |              |
+   |              | agent          |                    |              |
+   +--------------+----------------+--------------------+--------------+
+   | Attribution  | Nothing;       | Correlation        | Independent, |
+   |              | control of     | identifier and     | protected    |
+   |              | observability  | traceability       | records;     |
+   |              | and            | information        | agent        |
+   |              | traceability   | (clause 6.18.6);   | identity and |
+   |              | is for further | local decision     | grant        |
+   |              | study          | records (clause    | carried in   |
+   |              |                | 6.18.22); audit    | the record   |
+   |              |                | and monitoring     | of a change  |
+   |              |                | functions          |              |
+   |              |                | (clauses 6.18.1    |              |
+   |              |                | and 6.18.19)       |              |
+   +--------------+----------------+--------------------+--------------+
 
        Table 1: Status of the four topics for the key issue AI for 6G
-       architecture, in TR 23.801-01 V0.10.0 and after SA WG2 meeting
-                   #178; clause numbers refer to that TR
+       architecture, in TR 23.801-01 V0.11.0; clause numbers refer to
+                                  that TR
 
 5.  6G Network for AI
 
@@ -857,26 +859,12 @@ Table of Contents
               DOI 10.17487/RFC9943, June 2026,
               <https://www.rfc-editor.org/rfc/rfc9943>.
 
-   [S2-2612866]
-              China Mobile et al., "[KI#19, update of clause 7.1.19]
-              Interim agreement for KI#19 bullet 1&2", 3GPP SA WG2
-              Tdoc S2-2612866, November 2026,
-              <https://www.3gpp.org/ftp/tsg_sa/WG2_Arch/
-              TSGS2_178_Calgary_2026-11/Docs/S2-2612866.zip>.
-
    [S2-2613041]
               Samsung et al., "[KI#18, Conclusion] Interim conclusions
               for #18.22 (controllability)", 3GPP SA WG2
               Tdoc S2-2613041, November 2026,
               <https://www.3gpp.org/ftp/tsg_sa/WG2_Arch/
               TSGS2_178_Calgary_2026-11/Docs/S2-2613041.zip>.
-
-   [S2-2613092]
-              Lenovo et al., "[KI#18, Interim conclusions] Bullet 2:
-              Enabling closed-loop operations and learning techniques",
-              3GPP SA WG2 Tdoc S2-2613092, November 2026,
-              <https://www.3gpp.org/ftp/tsg_sa/WG2_Arch/
-              TSGS2_178_Calgary_2026-11/Docs/S2-2613092.zip>.
 
    [S2-2613121]
               3GPP SA WG2, "LS on clarification on UE AI Agents", 3GPP
@@ -890,15 +878,9 @@ Table of Contents
               <https://www.3gpp.org/ftp/tsg_sa/WG2_Arch/
               TSGS2_178_Calgary_2026-11/Docs/S2-2613124.zip>.
 
-   [S2-2613128]
-              Huawei et al., "[KI#18, Conclusion] Interim conclusion for
-              KI#18, Bullet #1", 3GPP SA WG2 Tdoc S2-2613128, November
-              2026, <https://www.3gpp.org/ftp/tsg_sa/WG2_Arch/
-              TSGS2_178_Calgary_2026-11/Docs/S2-2613128.zip>.
-
    [TR23.801-01]
               3GPP, "Study on Architecture for 6G System; Stage 2
-              (Release 20)", 3GPP TR 23.801-01 V0.10.0, October 2026,
+              (Release 20)", 3GPP TR 23.801-01 V0.11.0, November 2026,
               <https://www.3gpp.org/ftp/Specs/
               archive/23_series/23.801-01/>.
 
