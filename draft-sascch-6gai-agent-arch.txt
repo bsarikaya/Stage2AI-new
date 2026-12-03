@@ -5,9 +5,9 @@
 Network Working Group                                        B. Sarikaya
 Internet-Draft                                              Unaffiliated
 Intended status: Informational                                 R. Schott
-Expires: 5 June 2027                                    Deutsche Telekom
+Expires: 6 June 2027                                    Deutsche Telekom
                                                               V. Chintha
-                                                         2 December 2026
+                                                         3 December 2026
 
 
                   AI Architecture in 6G Mobile Network
@@ -44,7 +44,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 5 June 2027.
+   This Internet-Draft will expire on 6 June 2027.
 
 Copyright Notice
 
@@ -924,7 +924,7 @@ Authors' Addresses
    Unaffiliated
    Dallas, TX,  75252
    United States of America
-   Email: sarikaya@ieee.org
+   Email: sarikaya2012@gmail.org
 
 
    Roland Schott
