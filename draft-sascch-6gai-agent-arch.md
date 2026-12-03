@@ -30,7 +30,7 @@ author:
   city: Dallas, TX
   code: 75252
   country: USA
-  email: sarikaya@ieee.org
+  email: sarikaya2012@gmail.org
 - ins: R. Schott
   name: Roland Schott
   org: Deutsche Telekom
