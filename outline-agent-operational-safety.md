@@ -24,6 +24,7 @@ has good slides
 
 - **3GPP (KI#18 b6, SV#18.22, S2-2611398):** intents authorised per service/UE/AF; no per-agent authority.
 - **SA2#178:** AI optional and subject to operator policy; 6GC can receive 3GPP intents only from UEs and AFs (cl. 7.1.18.0). Operator control and autonomy levels postponed (S2-2613041).
+- **Dec 2026:** SA#114 way forward (SP-262000): one NF for intent handling and fulfilment (name open); for registration, mobility and session management, NFs may optionally use recommendations from a dedicated AI function (working assumption, decision at SA#115). TR 33.801-01 V0.8.0 adds solutions for agentic exposure (cl. 6.6.3.1) and UE AI agent authorisation (cl. 6.8.2.1), both for requests from AFs and UEs. TR 32.801-01 V0.6.0 has governance rules for management agents (cl. 9.3.1.4.3.2.1).
 - **Contribution:** scoped, time-limited, revocable grant per task (WIMSE AIMS, Transaction Tokens, NACM).
 
 ## 3. Pre-action verification
@@ -34,18 +35,21 @@ good draft on ai agent naming
 
 - **3GPP (SV#18.1, SV#18.22, SV#18.6):** five-outcome action evaluation proposed, not agreed; no live-state inputs.
 - **SA2#178:** intent fulfilment should comply with network policies (cl. 7.1.18.1.2); verifying the fulfilment decision against operator policy postponed (S2-2613041).
+- **Dec 2026:** TR 32.801-01 V0.6.0 has a gate for requests of management agents (cl. 9.3.1.4.3.2.1): permit, deny or wait for approval, with further inputs taken from authorised sources and not from the agent. Proposed, not agreed; no input on stale state, pending changes or reversibility.
 - **Contribution:** state the management plane must expose for the check (RFC 6241, RFC 8342, digital twin).
 
 ## 4. Rollback and containment
 
 - **3GPP (SV#18.22, SV#18.15):** fallback to default/last-known config proposed; no multi-NF plan rollback.
 - **SA2#178:** an optional closed loop may adjust the fulfilment plan (cl. 7.1.18.2); nothing on rollback or on stopping an agent.
+- **Dec 2026:** TR 32.801-01 V0.6.0 has revocation of management agents (cl. 9.3.1.4.3.4): fallback configuration of TS 28.572 requested by the agent at activation, recovery without the agent, rule-based blocking. Proposed, not agreed; covers planned configurations only.
 - **Contribution:** multi-target confirmed commit (RFC 6241 §8.4); suspend/revoke independent of the agent.
 
 ## 5. Attribution
 
 - **3GPP (SV#18.6, 18.22, 18.1, 18.19):** correlation ID proposed; self-reported, not tamper-evident.
 - **SA2#178:** nothing approved on traceability; performance monitoring conclusions postponed (S2-2613040).
+- **Dec 2026:** TR 32.801-01 V0.6.0 adds a correlation identifier for a task distributed over several management agents (cl. 9.3.1.4.2.1) and a note that revocation conditions should rely on data the agent cannot alter (cl. 9.3.1.4.3.4.3). Proposed, not agreed.
 - **Contribution:** signed YANG provenance, AUDIT records, common time reference linking change to effect.
 
 **Questions for co-authors:** (1) §5 into `draft-sascch-6gai-agent-arch` now, or skeleton first; (2) how per-author files merge before -00; (3) -00 by early Jan (AINETOPS BoF cut-off 12 Jan 2027) or by 22 Feb 2027?
@@ -57,6 +61,7 @@ good draft on ai agent naming
 ### A.0 Baseline and skeleton notes
 
 - Baseline: 3GPP TR 23.801-01 V0.11.0 (2026-11), which includes the interim agreements approved at SA2#177 (S2-2611398, now cl. 7.1.18.6; S2-2611400 as cl. 7.1.19.1) and at SA2#178 (16–20 Nov 2026; cl. 7.1.18.0, 7.1.18.1, 7.1.18.2 and the update of cl. 7.1.19.1). SA2#178 proposals that were postponed or not handled are not in the TR; they are cited by Tdoc number with their status. 3GPP text is paraphrased and cited by clause; no option among SV#18.1, SV#18.2 and SV#18.3 is assumed.
+- Since that baseline (status 20 Dec 2026): TR 23.801-01 is still V0.11.0. TSG SA#114 (8–11 Dec 2026) approved the way forward SP-262000 and asked SA2 to take it into account; it is not yet in the TR. TR 33.801-01 is at V0.8.0 (new solutions in cl. 6.6.3.1 and 6.8.2.1, new Annex I on the AI security landscape; still no key issue on agents inside the network). TR 32.801-01 is at V0.6.0. SA3 sent an LS on UE AI agent security to SA2 (S3-265398), to be handled at the SA2 ad hoc of 25–29 Jan 2027.
 - §1 Introduction: relation to draft-sarischo-6gip-aiagent-requirements-01 (Stage 1); scope is AI in the 6G system only; what "Stage 2" means in an IETF document.
 - §2 Terminology: AI agent (TR 22.870), intent (TR 23.801-01 KI#18 NOTE 3), aligned with DAWN terms.
 - §3: KI#18 "AI for 6G architecture", KI#19 "6G Network for AI".
