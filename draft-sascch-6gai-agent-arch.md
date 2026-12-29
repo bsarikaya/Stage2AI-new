@@ -148,6 +148,7 @@ informative:
     target: https://www.3gpp.org/ftp/tsg_sa/TSG_SA/TSGS_114_Boston_2026-12/Docs/SP-262000.zip
   RFC6241:
   RFC6470:
+  RFC7542:
   RFC8040:
   RFC8341:
   RFC8342:
@@ -184,13 +185,13 @@ So for 6G, intent is primarily as a foundational mechanism for autonomous networ
 
 {::boilerplate bcp14-tagged}
 
-VENKAT Attn Please: do not use SV#, KI# (SV's will disappear after the 3GPP document is finalized like TR 22.870, KI numbering is not relevant for IETF)
+
 
 # AI for 6G Architecture
 
 NW-Agent and Intent Serving Function
 
-Intents are declative service requests coming UE or other Application Functions (AF). Execution of intents takes several steps.
+Intents are declative service requests coming from UE or other Application Functions (AF). Execution of intents takes several steps.
 
 # Operating AI Agents Safely {#safe-operation}
 
@@ -356,6 +357,20 @@ NETCONF configuration change notifications {{RFC6470}} are produced by the serve
 The table covers {{TR23.801-01}} only. The way forward of TSG SA {{SP-262000}}, which is not yet reflected in that TR, and the potential solutions for management agents in {{TR32.801-01}} are described in the sections above.
 
 # 6G Network for AI
+
+AI agent identification , registration, authentication and authorization solutions for 6G will be covered here based on {{TR23.801-01}} Chapter 19.
+
+## UE AI Agent Identification using NAS signaling
+
+messages are sent directly from the UE to the Packet Switched (PS) domain via Non-Access Stratum (NAS) signaling. 
+To identify, authenticate, and authorize a UE AI Agent, the agent is assigned a permanent identifier by the network operator. Standardized assignment ensures ID format consistency, multi-vendor interoperability, and allows the mobile network operator (MNO) to efficiently locate stored context information.
+
+The permanent identifier can take the form of a Network Access Identifier (NAI) in the format username@realm {{RFC 7542}}, aligning with standard SUPI, SUCI, and IMPI formats. The permanent identifier is preconfigured in the UE AI Agent (or provisioned out-of-scope of 3GPP) and configured locally in an Identity Management (IDM) function. The IDM stores the explicit association between the permanent agent identifier and the unique UE identifier (e.g., SUPI). The combination of the UE identifier and the agent identifier together uniquely identifies the UE AI Agent across the network.
+
+## UE AU Agent Registration
+
+Following identification, UE AI Agent Registration allows an AI agent to register its attributes, capabilities, and skills with the network so it can be authenticated, authorized, and discovered by other entities.
+The specification defines four main architectural signaling options for registration, along with corresponding deregistration procedures.
 
 
 # Security Considerations {#security}
