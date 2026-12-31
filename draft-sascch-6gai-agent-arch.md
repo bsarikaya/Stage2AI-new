@@ -189,9 +189,13 @@ So for 6G, intent is primarily as a foundational mechanism for autonomous networ
 
 # AI for 6G Architecture
 
-NW-Agent and Intent Serving Function
+## NW-Agent and Intent Serving Function
 
-Intents are declative service requests coming from UE or other Application Functions (AF). Execution of intents takes several steps.
+Intents are declative service requests coming from UE or other Application Functions (AF).
+6G Core Network (6G CN) handles and fulfills service requests that carry intents from User Equipments (UEs) or Application Functions (AFs).
+Network Functions (NFs) are enhanced with embedded intent handling capabilities, which may be AI-enabled or non-AI-enabled. Intent handling encompasses intent reception and identification (determining class/category), validation, initial routing, initial Control Plane (CP) delivery via NAS messages from the UE to the Access and Mobility Management Function (AMF), and feasibility checks to confirm intent instantiation. 6G CN NFs do not generate intents on their own; they only process and transfer intents received directly from UEs or AFs. Intents are transferred between 6G CN NFs using Service-Based Interface (SBI) operations.
+
+Capabilities related to intent handling and fulfilment can be realized through the Intent Serving Function (ISF), which accesses network capabilities exclusively via 6G SBI. The ISF architecture defines two core logical functions: Intent Handling Logical Function (IHLF) which implements access control, authentication/authorization, intent interpretation, and intent validation; Intent Fulfillment Logical Function (IFLF) which mplements fulfilment planning and execution functionalities.
 
 # Operating AI Agents Safely {#safe-operation}
 
@@ -372,6 +376,11 @@ The permanent identifier can take the form of a Network Access Identifier (NAI) 
 Following identification, UE AI Agent Registration allows an AI agent to register its attributes, capabilities, and skills with the network so it can be authenticated, authorized, and discovered by other entities.
 The specification defines four main architectural signaling options for registration, along with corresponding deregistration procedures.
 
+NAS signaling to PS domain: The UE AI Agent sends an AI Agent Registration Request via Non-Access Stratum (NAS) signaling through 6G Mobility Management (MM) and the AI Agent Control Function (ACF) to the Identity Management (IDM) function. The request carries the UE AI Agent permanent identifier, credentials, 6G UE ID (SUPI/GPSI), and the agent's attributes/profile (e.g., supported capabilities and skills). The ACF retrieves UE subscription data and authorization policies from the UDM, then triggers verification with the IDM. Upon successful verification against operator policy and subscription data, the AI Agent profile is created and stored in the IDM. 
+
+User Plane to PS Domain and AF triggered are similar.
+
+Separate AI domain: After establishing a PDU session, the agent registers over UP with the AI Domain Control/Management Functionality. The AI Domain verifies active PDU session status with the UDM, checks authorized capabilities, and registers the agent's Agent Card and skills.
 
 # Security Considerations {#security}
 
