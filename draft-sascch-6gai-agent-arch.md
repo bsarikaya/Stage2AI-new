@@ -404,6 +404,35 @@ An Agent Card serves as a dynamic capability profile representing a UE AI Agent'
 
 ## Discovery
 
+Discovery is establishing how a source AI agent on a User Equipment (UE) discovers one or more target AI agents across 6G networks.
+
+NAS Signaling to PS Domain: The UE AI Agent transmits an AI Agent Discovery Request via Non-Access Stratum (NAS) signaling to the AI Agent Discovery Functionality (such as the AI Agent Control Function, ACF). The request specifies filter criteria, including: Target AI agent identifiers and target UE ID (e.g., GPSI); Required AI agent capabilities, skills, or tools; Expected service area and valid time window; Source UE AI agent identifier.
+
+The ACF parses and authorizes the request, querying stored agent context from the Identity Management (IDM) function to identify and select matching target agents.
+
+User Plane (UP) via PS Domain: Discovery requests are sent over an established PDU session via the User Plane. The request queries an Agent Repository Functionality (ARF) or ACF: o	ID-Based Discovery: When a target AI agent communication identifier is provided, the ARF locates the serving ACF/ARF and returns its address. Capability-Based Matching: When no target ID is supplied, the ARF/ACF evaluates requested capabilities/skills against registered profiles and selects matching target agents.
+
+AF-Triggered Discovery An Application Function (AF) acts on behalf of the UE AI Agent, submitting a discovery request to the Network Exposure Function (NEF). The message includes the AF ID, source UE ID, source AI agent ID, and requested target agent capabilities. The NEF authorizes the AF and forwards the query to the discovery functionality. Target agent profiles and address information are returned via the NEF to the AF, which relays them back to the source UE AI agent.
+
+Separate AI Domain Architecture: Agent Cards & Temporary IDs: The AI Domain Service Functionality acts as a capability registry. Over the user plane, it returns candidate Agent Cards (containing attributes, capabilities, and contact URIs) along with Temporary UE Agent IDs. Intent & Token Routing: Discovery can operate via intent matching (routing requests directly to agents offering matching skills) or through task-scoped autonomous IDs and Service Access Tokens with local entry-point routing.
+
+## Agent Communication
+
+One-to-One UE AI Agent Communication: The originating agent transmits a communication request to the AI Agent Control Function (ACF). The ACF verifies authorization with the Identity Management (IDM) function, queries stored profiles using the target's permanent ID to retrieve its associated UE ID (SUPI/GPSI), and verifies reachability via AMF/UDM before relaying the request.
+
+Separate AI Domain Architecture: Stateless Token-Based Authorization: Agents communicate over dedicated PDU sessions established to an AI Domain Data Network Name (DNN). User-plane requests carry a Service Access Token, allowing the AI Domain Entry Point to perform per-message authorization without checking persistent central context storage. Direct User Plane Forwarding: The AI Domain Entry Point uses local context mappings to resolve target UE AI Agent IDs into active PDU session IP endpoints and forwards packets directly over the user plane
+
+Group UE AI Agent Communication is also defined but it will not be further discussed.
+
+User Plane (UP) Architecture within PS Domain Direct UP Signaling: AIMF (AI Agent Management Function): Allocates agent IDs/credentials and stores agent profiles over the User Plane. ACF: Handles agent selection and task-oriented communication session management (creation, modification, and deletion).
+
+UP + Gateway Architecture: includes ARF (Agent Register Function): Control plane NF responsible for storing credentials, registering agent contexts, allocating communication IDs, and discovering serving ACFs. ACF & Gateway: The ACF manages session modes (transaction vs. long-term session), while the Gateway routes traffic and performs protocol translation between agents.
+
+
+
+
+
+
 # Security Considerations {#security}
 
 This document does not define a protocol. The considerations below concern the entities and the information that {{safe-operation}} relies on, each of which becomes something to attack once it exists.
